@@ -3,11 +3,24 @@
   "kind": "task",
   "path": "collab/opencode/L-0013-shag-6-iz-a-0008-scenarii-po-raspisaniyu.md",
   "ping": "[L-0013] Задача: Шаг 6 из A-0008: сценарии по расписанию — планировщик и карточка в панели. git fetch origin refs/heads/local/opencode:refs/remotes/origin/local/opencode; прочитай collab/opencode/L-0013-*.md из origin/local/opencode @ 08cb41f; ответь коммитом A-0013 в origin/arena/cd8d27a4-yastation-sysmultiagent.",
-  "state": "built_awaiting_deploy",
+  "state": "deployed_live_checked",
+  "deployed": "2026-11-13T07:23Z v0.9.1.24, PID 28077, healthz ok, mode hybrid, sha e14d462a… на станции",
+  "live_check": {
+    "volume": "сценарий 10:28 МСК: amixer -c 0 sget Master -> 60% (153), last_fired=2026-11-13T10:28",
+    "sound": "сценарий 10:29 МСК: last_fired=2026-11-13T10:29, WARN scenario sound skipped id=live-snd error=\"assistant tools are disabled\"",
+    "cleanup": "громкость возвращена 52%, scenarios.json = {\"scenarios\": []} (0600), healthz ok"
+  },
+  "findings": [
+    "сценарная громкость не обновляет station_volume.json (только amixer): после рестарта станция вернётся к сохранённому уровню, слайдер покажет старое значение",
+    "звук сценария требует assistant_tools.enabled=true; на станции false -> только WARN, тишина",
+    "планировщик живёт внутри блока панели: при выключенной панели сценарии не работают",
+    "busybox TZ на станции зону не переключает (нет tzdata): время сценариев считать как UTC+3"
+  ],
+  "rollback": "deploy-stage8.ps1 -Step rollback -Tag v0.9.1.24 -> v0.9.1.23 (f5b125cd…)"
   "base": "1bf9d30",
   "arena_ref": "origin/arena/cd8d27a4-yastation-sysmultiagent",
   "id": "L-0013",
-  "updated": "2026-11-12T16:59:42+00:00",
+  "updated": "2026-11-13T07:31:00+00:00",
   "created": "2026-11-12T15:19:02+00:00",
   "commit": "a84d9ae",
   "sent_at": "2026-11-12T15:22Z",
@@ -16,7 +29,7 @@
     "sends_last_day": 7
   },
   "arena": "ping delivered; Arena turn died without an assistant message. Its sandbox failed to download Go modules (proxy.golang.org EOF) and the chat page stopped rendering (blank canvas, transcript payload ends on our ping).",
-  "next": "ждёт «Выкатить»: upload -> activate -> restart -> probe, затем живая проверка сценария на ближайшую минуту",
+  "next": "выкачено и проверено; открыто: сценарная громкость не пишет station_volume.json, звук требует assistant_tools.enabled=true; тег v0.9.1.24 и пуш ветки — по «да» оператора",
   "arena_commit": "1eb43fc",
   "local_commit": "329f426",
   "version": "v0.9.1.24",
