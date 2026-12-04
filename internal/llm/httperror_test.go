@@ -53,7 +53,6 @@ func TestTemplateKwargsOnlyForLenientHosts(t *testing.T) {
 	for url, want := range map[string]bool{
 		"https://api.groq.com/openai/v1":                          false,
 		"https://generativelanguage.googleapis.com/v1beta/openai": false,
-		"https://api.arena.ai/v1":                                 false,
 		"https://api.deepseek.com/v1":                             true,
 		"http://192.168.1.5:8000/v1":                              true,
 	} {

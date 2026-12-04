@@ -137,7 +137,6 @@ var strictHosts = []string{
 	"api.openai.com",
 	"api.mistral.ai",
 	"api.cerebras.ai",
-	"api.arena.ai",
 }
 
 // acceptsTemplateKwargs reports whether chat_template_kwargs (a vLLM extension)

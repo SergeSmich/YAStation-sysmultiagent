@@ -30,9 +30,6 @@ func TestProviderKeyFieldIsNotAPasswordField(t *testing.T) {
 			t.Fatalf("field %s is a password field again", id)
 		}
 	}
-	if _, ok := llmPresetByID("arena"); !ok {
-		t.Fatal("arena preset missing")
-	}
 }
 
 // TestPageLinksCarryAssetVersion: the cached script and style must change their
